@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طراوت بیوتی | زیبایی از دل طبیعت</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+ --green:#344c38;--green2:#607a5d;--cream:#f8f5ed;
+ --gold:#c6a66b;--dark:#20271f;--white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Vazirmatn',sans-serif;background:var(--cream);color:var(--dark)}
+a{text-decoration:none;color:inherit}
+button,input{font-family:inherit}
+.topbar{background:var(--green);color:white;text-align:center;padding:9px;font-size:12px}
+header{background:#fffdf8;position:sticky;top:0;z-index:10;box-shadow:0 3px 20px #0000000b}
+.nav{max-width:1250px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:17px 22px;gap:20px}
+.logo{font-size:25px;font-weight:800;color:var(--green)}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:25px;font-size:14px}
+nav a:hover{color:var(--gold)}
+.actions{display:flex;gap:10px;align-items:center}
+.action{border:1px solid #e6e1d7;background:white;border-radius:30px;padding:9px 14px;cursor:pointer}
+.hero{min-height:520px;background:linear-gradient(90deg,#17251bd9,#17251b35),url('https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:white}
+.hero-content{max-width:1200px;width:100%;margin:auto;padding:60px 25px}
+.tag{color:#e8cf9d;letter-spacing:2px;font-size:13px}
+.hero h1{font-size:clamp(35px,6vw,65px);line-height:1.5;margin:18px 0}
+.hero p{max-width:490px;line-height:2.3;color:#f1eee6}
+.primary{display:inline-block;background:var(--gold);color:#17251b;border:0;border-radius:30px;padding:13px 28px;margin-top:25px;font-weight:700;cursor:pointer}
+.section{max-width:1200px;margin:75px auto;padding:0 22px}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head small{color:var(--gold);font-weight:700}
+.section-head h2{font-size:30px;color:var(--green);margin:8px 0}
+.section-head p{color:#85877f;font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.category{height:230px;border-radius:15px;overflow:hidden;position:relative;cursor:pointer}
+.category img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.category:hover img{transform:scale(1.08)}
+.category div{position:absolute;inset:auto 0 0;padding:25px;color:white;background:linear-gradient(transparent,#000b);font-weight:700}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
+.filter{border:1px solid #d8d5ca;background:transparent;padding:9px 18px;border-radius:30px;cursor:pointer}
+.filter.active,.filter:hover{background:var(--green);color:white}
+.search{display:block;margin:20px auto;width:min(420px,100%);padding:13px 18px;border:1px solid #ddd;border-radius:30px;outline:none}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{background:white;border-radius:15px;overflow:hidden;box-shadow:0 8px 30px #2636240a;transition:.3s}
+.product:hover{transform:translateY(-5px);box-shadow:0 15px 35px #26362416}
+.product img{width:100%;height:235px;object-fit:cover;background:#eee}
+.product-info{padding:17px}
+.product-info small{color:var(--green2)}
+.product-info h3{font-size:16px;margin:8px 0}
+.price{font-weight:800;color:var(--green);font-size:17px}
+.old{color:#999;text-decoration:line-through;font-size:12px;margin-right:8px}
+.add{width:100%;border:0;background:var(--green);color:white;padding:11px;border-radius:8px;margin-top:15px;cursor:pointer}
+.add:hover{background:var(--green2)}
+.banner{background:var(--green);color:white;padding:55px 25px;text-align:center}
+.banner h2{font-size:30px;margin-bottom:12px}
+.banner p{color:#e4e9df;line-height:2}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.benefit{text-align:center;background:white;padding:30px 20px;border-radius:14px}
+.benefit .emoji{font-size:35px}
+.benefit h3{color:var(--green);margin:12px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.story img{width:100%;height:360px;object-fit:cover;border-radius:18px}
+.story p{line-height:2.5;color:#6e746b;margin-top:15px}
+footer{background:#202b22;color:white;padding:55px 25px 20px}
+.footer-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer p,footer a{color:#c9d0c7;line-height:2.5;font-size:13px}
+footer h3{margin-bottom:15px}
+.copy{text-align:center;border-top:1px solid #ffffff22;margin-top:35px;padding-top:20px;color:#b7c0b5;font-size:12px}
+.overlay{position:fixed;inset:0;background:#0008;z-index:20;display:none}
+.panel{position:fixed;top:0;left:0;height:100%;width:min(400px,90%);background:white;z-index:21;padding:25px;transform:translateX(-110%);transition:.3s;overflow:auto}
+.panel.open{transform:translateX(0)}
+.overlay.open{display:block}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.close{border:0;background:#eee;border-radius:50%;width:35px;height:35px;cursor:pointer}
+.cart-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:15px 0;gap:10px}
+.cart-item button{border:0;background:#eee;padding:5px 10px;border-radius:5px;cursor:pointer}
+.total{font-weight:800;margin-top:25px;font-size:18px}
+.admin-box{background:white;padding:25px;border-radius:15px;max-width:500px;margin:30px auto}
+.admin-box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:8px 0}
+@media(max-width:850px){
+ nav{display:none}.categories{grid-template-columns:repeat(2,1fr)}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .story{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ .products{gap:12px}.product img{height:170px}
+ .product-info{padding:12px}.product-info h3{font-size:14px}
+ .hero{min-height:450px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">🌿 زیبایی طبیعی، مراقبت هوشمندانه | ارسال سفارش‌ها به سراسر کشور</div>
+<header>
+ <div class="nav">
+  <a class="logo" href="#">طراوت <span>بیوتی</span></a>
+  <nav>
+   <a href="#home">خانه</a><a href="#categories">دسته‌بندی</a>
+   <a href="#products">محصولات</a><a href="#story">داستان ما</a><a href="#contact">تماس با ما</a>
+  </nav>
+  <div class="actions">
+   <button class="action" onclick="openCart()">🛒 <span id="cartCount">۰</span></button>
+   <button class="action" onclick="document.getElementById('admin').scrollIntoView({behavior:'smooth'})">مدیریت</button>
+  </div>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">TARAVAT BEAUTY • NATURAL CARE</div>
+  <h1>زیبایی تو،<br>هدیه‌ای از طبیعت</h1>
+  <p>با محصولات مراقبتی منتخب، لطافت و طراوت را به روتین روزانه خودت هدیه بده. ساده، دلنشین و الهام‌گرفته از طبیعت.</p>
+  <a href="#products" class="primary">مشاهده محصولات ←</a>
+ </div>
+</section>
+
+<section class="section" id="categories">
+ <div class="section-head"><small>EXPLORE COLLECTIONS</small><h2>دنیای مراقبت طبیعی</h2><p>محصول مورد علاقه‌ات را پیدا کن</p></div>
+ <div class="categories">
+  <a class="category" href="#products" onclick="setFilter('پوست')"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700"><div>مراقبت پوست</div></a>
+  <a class="category" href="#products" onclick="setFilter('مو')"><img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=700"><div>مراقبت مو</div></a>
+  <a class="category" href="#products" onclick="setFilter('گیاهی')"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=700"><div>محصولات گیاهی</div></a>
+  <a class="category" href="#products" onclick="setFilter('بهداشتی')"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"><div>بهداشت و زیبایی</div></a>
+ </div>
+</section>
+
+<section class="section" id="products">
+ <div class="section-head"><small>OUR BEST SELLERS</small><h2>محصولات منتخب</h2><p>انتخاب‌هایی برای لحظات مراقبت از خودت</p></div>
+ <input class="search" id="search" placeholder="🔍 جستجوی محصول..." oninput="renderProducts()">
+ <div class="filters">
+  <button class="filter active" onclick="setFilter('همه',this)">همه</button>
+  <button class="filter" onclick="setFilter('پوست',this)">پوست</button>
+  <button class="filter" onclick="setFilter('مو',this)">مو</button>
+  <button class="filter" onclick="setFilter('گیاهی',this)">گیاهی</button>
+  <button class="filter" onclick="setFilter('بهداشتی',this)">بهداشتی</button>
+ </div>
+ <div class="products" id="productGrid"></div>
+</section>
+
+<section class="banner">
+ <h2>زیبایی، از یک انتخاب آگاهانه شروع می‌شود</h2>
+ <p>برای خودت وقت بگذار؛ مراقبت از خود یک عادت ارزشمند است.</p>
+ <a href="#products" class="primary">دیدن محصولات</a>
+</section>
+
+<section class="section">
+ <div class="section-head"><small>WHY TARAVAT?</small><h2>چرا طراوت بیوتی؟</h2></div>
+ <div class="benefits">
+  <div class="benefit"><div class="emoji">🌱</div><h3>الهام از طبیعت</h3><p>معرفی محصولات با رویکرد مراقبت طبیعی</p></div>
+  <div class="benefit"><div class="emoji">📦</div><h3>بسته‌بندی شیک</h3><p>تجربه خریدی دلنشین و مرتب</p></div>
+  <div class="benefit"><div class="emoji">💚</div><h3>انتخاب آگاهانه</h3><p>اطلاعات روشن برای انتخاب بهتر</p></div>
+ </div>
+</section>
+
+<section class="section story" id="story">
+ <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1000" alt="محصولات مراقبتی">
+ <div><small style="color:#b29458">OUR STORY</small><h2 style="color:#344c38;font-size:30px;margin-top:12px">داستان طراوت بیوتی</h2>
+ <p>طراوت بیوتی با یک ایده ساده شکل گرفت: مراقبت از خود می‌تواند تجربه‌ای زیبا و الهام‌بخش باشد. ما تلاش می‌کنیم محصولات مراقبتی را با معرفی شفاف و ظاهری دلنشین در اختیار شما قرار دهیم.</p>
+ <a href="#products" class="primary">کشف محصولات</a></div>
+</section>
+
+<section class="section" id="admin">
+ <div class="section-head"><small>STORE CONTROL</small><h2>پنل مدیریت نمایشی</h2><p>برای افزودن محصول در همین مرورگر</p></div>
+ <div class="admin-box">
+  <p>رمز آزمایشی: 1234</p>
+  <input id="adminPass" type="password" placeholder="رمز مدیریت">
+  <button class="add" onclick="loginAdmin()">ورود به مدیریت</button>
+  <div id="adminForm" style="display:none;margin-top:20px">
+   <input id="newName" placeholder="نام محصول">
+   <input id="newPrice" type="number" placeholder="قیمت به تومان">
+   <input id="newImage" placeholder="آدرس عکس محصول (اختیاری)">
+   <select id="newCategory" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px">
+    <option>پوست</option><option>مو</option><option>گیاهی</option><option>بهداشتی</option>
+   </select>
+   <button class="add" onclick="addProduct()">افزودن محصول</button>
+   <p style="font-size:12px;color:#888;margin-top:12px">این پنل فقط نمایشی و مخصوص آزمایش است؛ برای فروشگاه واقعی باید احراز هویت امن و سرور داشته باشی.</p>
+  </div>
+ </div>
+</section>
+
+<footer id="contact">
+ <div class="footer-grid">
+  <div><div class="logo" style="color:white">طراوت <span>بیوتی</span></div><p>زیبایی از دل طبیعت؛ تجربه‌ای دلنشین برای مراقبت روزانه.</p></div>
+  <div><h3>دسترسی سریع</h3><p><a href="#home">صفحه اصلی</a><br><a href="#products">محصولات</a><br><a href="#story">درباره ما</a></p></div>
+  <div><h3>ارتباط با ما</h3><p>اینستاگرام: taravat.beauty<br>تلفن: شماره تماس فروشگاه<br>پشتیبانی: هر روز</p></div>
+ </div>
+ <div class="copy">© ۱۴۰۵ طراوت بیوتی - تمامی حقوق محفوظ است.</div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="panel" id="cartPanel">
+ <div class="panel-head"><h2>سبد خرید 🛒</h2><button class="close" onclick="closeCart()">✕</button></div>
+ <div id="cartItems"></div>
+ <div class="total" id="total">مجموع: ۰ تومان</div>
+ <button class="add" onclick="checkout()">ثبت درخواست خرید</button>
+ <p style="font-size:12px;color:#888;margin-top:12px">این نسخه نمایشی است و سفارش واقعی ثبت نمی‌کند.</p>
+</aside>
+
+<script>
+let products=[
+ {id:1,name:'کرم آبرسان گیاهی',price:385000,category:'پوست',image:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600'},
+ {id:2,name:'روغن مراقبت مو',price:295000,category:'مو',image:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600'},
+ {id:3,name:'ماسک صورت طبیعی',price:245000,category:'پوست',image:'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600'},
+ {id:4,name:'شامپو گیاهی',price:185000,category:'گیاهی',image:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600'},
+ {id:5,name:'سرم مراقبت پوست',price:420000,category:'پوست',image:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600'},
+ {id:6,name:'کرم دست و بدن',price:210000,category:'بهداشتی',image:'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600'},
+ {id:7,name:'روغن گیاهی',price:175000,category:'گیاهی',image:'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=600'},
+ {id:8,name:'ماسک مو',price:265000,category:'مو',image:'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=600'}
+];
+let cart=[];
+let currentFilter='همه';
+
+function money(n){return n.toLocaleString('fa-IR')+' تومان'}
+function renderProducts(){
+ let q=document.getElementById('search').value.trim().toLowerCase();
+ let list=products.filter(p=>(currentFilter==='همه'||p.category===currentFilter)&&p.name.toLowerCase().includes(q));
+ document.getElementById('productGrid').innerHTML=list.map(p=>`
+ <article class="product">
+ <img src="${p.image}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600'">
+ <div class="product-info"><small>${p.category}</small><h3>${p.name}</h3>
+ <div class="price">${money(p.price)}</div>
+ <button class="add" onclick="addCart(${p.id})">افزودن به سبد خرید +</button></div>
+ </article>`).join('')||'<p>محصولی پیدا نشد.</p>';
+}
+function setFilter(cat,btn){
+ currentFilter=cat;
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('.filter').forEach(b=>{if(b.textContent.trim()===cat)b.classList.add('active')});
+ renderProducts();
+}
+function addCart(id){
+ let p=products.find(x=>x.id===id);
+ let item=cart.find(x=>x.id===id);
+ if(item)item.qty++;else cart.push({...p,qty:1});
+ updateCart();
+}
+function updateCart(){
+ document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0).toLocaleString('fa-IR');
+ document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>`
+ <div class="cart-item"><div><b>${x.name}</b><br><small>${money(x.price)}</small></div>
+ <div><button onclick="changeQty(${x.id},-1)">−</button> ${x.qty} <button onclick="changeQty(${x.id},1)">+</button></div></div>`).join(''):'سبد خرید خالی است.';
+ document.getElementById('total').textContent='مجموع: '+money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+}
+function changeQty(id,n){let x=cart.find(p=>p.id===id);if(x){x.qty+=n;if(x.qty<=0)cart=cart.filter(p=>p.id!==id)}updateCart()}
+function openCart(){document.getElementById('overlay').classList.add('open');document.getElementById('cartPanel').classList.add('open')}
+function closeCart(){document.getElementById('overlay').classList.remove('open');document.getElementById('cartPanel').classList.remove('open')}
+function checkout(){alert('این نسخه آزمایشی است. برای دریافت سفارش واقعی باید سیستم سفارش‌گیری به سرور متصل شود.')}
+function loginAdmin(){
+ if(document.getElementById('adminPass').value==='1234')document.getElementById('adminForm').style.display='block';
+ else alert('رمز وارد شده اشتباه است.');
+}
+function addProduct(){
+ let name=document.getElementById('newName').value.trim();
+ let price=Number(document.getElementById('newPrice').value);
+ let image=document.getElementById('newImage').value.trim();
+ let category=document.getElementById('newCategory').value;
+ if(!name||price<=0){alert('نام و قیمت معتبر وارد کن.');return}
+ products.unshift({id:Date.now(),name,price,category,image:image||'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600'});
+ renderProducts();alert('محصول به فهرست همین صفحه اضافه شد.');
+}
+renderProducts();updateCart();
+</script>
+</body>
+</html>
